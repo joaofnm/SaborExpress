@@ -1,0 +1,81 @@
+import os
+
+# lista com dicionario
+restaurantes = [{'nome':'Praça', 'categoria':'Japonesa', 'ativo':False},
+                    {'nome':'Pizza Superma', 'categoria':'Pizza', 'ativo':True},
+                    {'nome':'Cantina', 'categoria':'Italiano', 'ativo':False}]
+
+def exibir_nome_do_prgrama():
+    print(""""
+
+    ░██████╗░█████╗░██████╗░░█████╗░██████╗░  ███████╗██╗░░██╗██████╗░██████╗░███████╗░██████╗░██████╗
+    ██╔════╝██╔══██╗██╔══██╗██╔══██╗██╔══██╗  ██╔════╝╚██╗██╔╝██╔══██╗██╔══██╗██╔════╝██╔════╝██╔════╝
+    ╚█████╗░███████║██████╦╝██║░░██║██████╔╝  █████╗░░░╚███╔╝░██████╔╝██████╔╝█████╗░░╚█████╗░╚█████╗░
+    ░╚═══██╗██╔══██║██╔══██╗██║░░██║██╔══██╗  ██╔══╝░░░██╔██╗░██╔═══╝░██╔══██╗██╔══╝░░░╚═══██╗░╚═══██╗
+    ██████╔╝██║░░██║██████╦╝╚█████╔╝██║░░██║  ███████╗██╔╝╚██╗██║░░░░░██║░░██║███████╗██████╔╝██████╔╝
+    ╚═════╝░╚═╝░░╚═╝╚═════╝░░╚════╝░╚═╝░░╚═╝  ╚══════╝╚═╝░░╚═╝╚═╝░░░░░╚═╝░░╚═╝╚══════╝╚═════╝░╚═════╝░
+
+    """)
+
+
+def menu():
+    print('1 - Cadastrar restaurante')
+    print('2 - Listar restaurante')
+    print('3 - Ativar restaurante')
+    print('4 - Sair\n')
+
+
+def opcao_invalida():
+    print("Opição invalida!\n")
+    print("Digite uma tecla para voltar ao menu principal")
+    main()
+def cadastra_novo_restaurante():
+    # exibir_subtitulo("Cadastro de novos restaurantes")
+    nome_do_restaurante = str(input("Digite o nome do restaurante que deseja cadastra: "))
+    categoria = str(input(f"Digite o nome da categoria do restaurante: {nome_do_restaurante}: "))
+    dados_do_restaurante = {'nome': nome_do_restaurante, 'categoria': categoria, 'ativo': False}
+    restaurantes.append(dados_do_restaurante)
+    print(f"O restaurante {nome_do_restaurante} foi cadastrado com sucesso!")
+    main()
+
+def listarRestaurante():
+    for restaurante in restaurantes:
+        nome_restaurante = restaurante['nome']
+        print(f' - {nome_restaurante}')
+    main()
+def escolherOpicao():
+    try:
+        opcao_escolhida = int(input("Escolha uma opção: "))
+        print(f'Você escolheu a opção {opcao_escolhida}')
+        if opcao_escolhida == 1:
+            print("Cadastrar Restaurante")
+            cadastra_novo_restaurante()
+        elif opcao_escolhida == 2:
+            print("Listar Restaurantes")
+            listarRestaurante()
+        elif opcao_escolhida == 3:
+            print("Ativar Resaurante")
+        elif opcao_escolhida == 4:
+            print("Sair\n")
+            finalizar_app()
+        else:
+            opcao_invalida()
+    except:
+        opcao_invalida()
+
+
+def finalizar_app():
+    os.system("cls")
+    # no mac é linux utilizar o clrear ao enfes de cls
+    print("Fianlizando o app")
+
+
+def main():
+    os.system('cls')
+    exibir_nome_do_prgrama()
+    menu()
+    escolherOpicao()
+
+
+if __name__ == '__main__':
+    main()
