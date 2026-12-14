@@ -1,8 +1,6 @@
 import os
 # lista com dicionario
-restaurantes = [{'nome':'Praça', 'categoria':'Japonesa', 'ativo':False},
-                    {'nome':'Pizza Superma', 'categoria':'Pizza', 'ativo':True},
-                    {'nome':'Cantina', 'categoria':'Italiano', 'ativo':False}]
+restaurantes = []
 
 def exibir_nome_do_prgrama():
     print(""""
@@ -24,7 +22,6 @@ def menu():
 
 def opcao_invalida():
     print("Opição invalida!\n")
-    print("Digite uma tecla para voltar ao menu principal")
     main()
 def cadastra_novo_restaurante():
     # exibir_subtitulo("Cadastro de novos restaurantes")
@@ -35,11 +32,18 @@ def cadastra_novo_restaurante():
     print(f"O restaurante {nome_do_restaurante} foi cadastrado com sucesso!")
     main()
 
+
+def exibir_subtitulo(texto):
+    os.system('cls')
+    linha = '*' * (len(texto) + texto)
+    print(linha)
+    print(texto)
+    print(linha)
+    print()
 def alternar_estado_restaurante():
-    # exibir_subtitulo('ALterando estado do restaurante')
+    exibir_subtitulo('Alterando estado do restaurante')
     nome_restaurante = input('Digite o nome do restaurante que deseja alterar o estado: ')
     restaurante_encontrado = False
-
     for restaurante in restaurantes:
         if nome_restaurante == restaurante['nome']:
             restaurante_encontrado = True
@@ -49,13 +53,17 @@ def alternar_estado_restaurante():
             print(mensagem)
 
     if not restaurante_encontrado:
-        print('O restaurante não foi encontrado.')
-    menu()
+        print('O restaurante não foi encontrado.\n')
+        menu()
 def listarRestaurante():
     for restaurante in restaurantes:
         nome_restaurante = restaurante['nome']
         print(f' - {nome_restaurante}')
-    main()
+    e = str(input("Digite uma [m ou M] para voltar ao menu"))
+    if e == "m" or e == "M":
+        main()
+    else:
+        main()
 def escolherOpicao():
     try:
         opcao_escolhida = int(input("Escolha uma opção: "))
